@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CellType" format=3 uid="uid://owgs2peiy0sr"]
+
+[ext_resource type="Script" uid="uid://bi0re87c1qjrr" path="res://scripts/cell_type.gd" id="1_xxjv7"]
+[ext_resource type="Texture2D" uid="uid://cbc31tgp2pxh5" path="res://assets/tilemap.png" id="2_povm3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3gnff"]
+atlas = ExtResource("2_povm3")
+region = Rect2(16, 0, 16, 16)
+
+[resource]
+script = ExtResource("1_xxjv7")
+type = 1
+sprite = SubResource("AtlasTexture_3gnff")
+walkable = true
+metadata/_custom_type_script = "uid://bi0re87c1qjrr"
