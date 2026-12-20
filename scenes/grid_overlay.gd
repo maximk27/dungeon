@@ -11,5 +11,5 @@ func _draw() -> void:
 	for r in Config.N + 1:
 		draw_line(Vector2(0, r * s), Vector2(w, r * s), color)
 
-func _on_input_controller_toggled_grid() -> void:
-	self.visible = not self.visible;
+func toggle_visible() -> void:
+	self.visible = not self.visible

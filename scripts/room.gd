@@ -34,16 +34,14 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 
 	for e in entities:
 		assert(e != null)
-		var sprite = e.sprite
-		sprite.texture = entity_types[e.type].texture
-		entity_node.add_child(sprite)
+		entity_node.add_child(e.sprite)
 
 	render_moved_entities(map_node);
 
 # on each movement
-func render_moved_entities(map: TileMapLayer) -> void:
+func render_moved_entities(map_node: TileMapLayer) -> void:
 	for e in entities:
-		e.sprite.global_position = map.to_global(map.map_to_local(e.cell))
+		e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
 	
 
 # ========================================================================
@@ -57,6 +55,19 @@ func _to_grid(idx: int) -> Vector2i:
 	# c, r
 	return Vector2i(idx % self.m, int(idx / self.m))
 
+# requires types to be init already
+# returns whether success
+func _maybe_create_entity(entity_id: int, coords: Vector2i, entity_type: EntityType.Type) -> bool:
+	var flat := _to_flat(coords)
+	var cell := self.cells[flat]
+	if cell.occupying_entity_id != -1:
+		return false
+
+	self.cells[flat].occupying_entity_id = entity_id
+	self.entities[entity_id] = Entity.new(entity_id, coords, entity_type, entity_types[entity_type].texture)
+
+	return true
+
 func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) -> void:
 	self.n = p_n
 	self.m = p_m
@@ -67,8 +78,8 @@ func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) 
 	self.cells[_to_flat(Vector2i(2, 2))].type = CellType.Type.WALL
 
 	self.entities.resize(num_entities)
-	self.entities[Config.P0_ENTITY_ID] = Entity.new(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER)
-	self.entities[1] = Entity.new(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY)
+	assert(_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER))
+	assert(_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY))
 
 func _init_type_arrays() -> void:
 	self.cell_types.assign(
