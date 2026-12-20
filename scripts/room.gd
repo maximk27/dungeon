@@ -23,21 +23,28 @@ static func init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vect
 	return r
 
 # initializes
-func build_view(map: TileMapLayer) -> void:
+func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 	for r in range(self.n):
 		for c in range(self.m):
 			var cell_coord = Vector2i(c, r)
 			var idx := _to_flat(cell_coord)
 			var cell_type := self.cells[idx].type
 			var atlas_coord = cell_types[int(cell_type)].atlas_coords
-			map.set_cell(cell_coord, SOURCE_ID, atlas_coord)
+			map_node.set_cell(cell_coord, SOURCE_ID, atlas_coord)
 
 	for e in entities:
 		assert(e != null)
 		var sprite = e.sprite
 		sprite.texture = entity_types[e.type].texture
-		map.add_child(sprite)
-		sprite.global_position = map.to_global(map.map_to_local(e.cell))
+		entity_node.add_child(sprite)
+
+	render_moved_entities(map_node);
+
+# on each movement
+func render_moved_entities(map: TileMapLayer) -> void:
+	for e in entities:
+		e.sprite.global_position = map.to_global(map.map_to_local(e.cell))
+	
 
 # ========================================================================
 # HELPERS

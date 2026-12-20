@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://clcwx758m4r35"]
 
 [ext_resource type="Script" uid="uid://dgoyykj20h10y" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="Script" uid="uid://6sm7ntvwsaeb" path="res://scenes/grid_overlay.gd" id="2_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://c33euf8x1nff1" path="res://assets/tilemap.png" id="3_p57ef"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7jktm"]
@@ -15,5 +16,12 @@ sources/0 = SubResource("TileSetAtlasSource_7jktm")
 [node name="Game" type="Node" unique_id=16520581]
 script = ExtResource("1_lbhrr")
 
+[node name="GridOverlay" type="Node2D" parent="." unique_id=1454814152]
+visible = false
+z_index = 1
+script = ExtResource("2_lnu2h")
+
 [node name="Map" type="TileMapLayer" parent="." unique_id=1210153412]
 tile_set = SubResource("TileSet_227u3")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1238768942]
