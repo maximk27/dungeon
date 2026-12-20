@@ -12,8 +12,8 @@ var cell_types: Array[CellType];
 var entity_types: Array[EntityType];
 
 # grid book keeping
-var entities: Array[Entity];              # id -> 
-var cells: Array[Cell];                   # rn + m -> 
+var entities: Array[Entity];  # id -> 
+var cells: Array[Cell];       # rm + c ->
 
 static func init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) -> Room:
 	var r := Room.new();
@@ -31,6 +31,12 @@ func render(map: TileMapLayer) -> void:
 			var atlas_coord = cell_types[int(cell_type)].atlas_coords;
 			map.set_cell(cell_coord, SOURCE_ID, atlas_coord);
 
+	for e in entities:
+		assert(e != null);
+		var sprite = e.sprite;
+		sprite.texture = entity_types[e.type].texture;
+		map.add_child(sprite);
+		sprite.global_position = map.to_global(map.map_to_local(e.cell));
 
 # ========================================================================
 # HELPERS

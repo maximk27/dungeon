@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_dbbiv")
+atlas_coords = Vector2i(2, 0)
 metadata/_custom_type_script = "uid://bi0re87c1qjrr"
