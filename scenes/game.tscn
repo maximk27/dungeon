@@ -30,4 +30,6 @@ tile_set = SubResource("TileSet_227u3")
 [node name="InputController" type="Node" parent="." unique_id=1373365143]
 script = ExtResource("4_lbhrr")
 
+[node name="Camera" type="Camera2D" parent="." unique_id=1799197676]
+
 [connection signal="toggled_grid" from="InputController" to="GridOverlay" method="_on_input_controller_toggled_grid"]
