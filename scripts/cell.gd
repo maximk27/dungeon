@@ -1,7 +1,7 @@
-class_name Cell;
+class_name Cell
 
-var occupying_entity_id: int;
-var type: CellType.Type;
+var occupying_entity_id: int
+var type: CellType.Type
 
 func _init(p_type: CellType.Type) -> void:
-	self.type = p_type;
+	self.type = p_type

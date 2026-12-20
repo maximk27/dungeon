@@ -1,12 +1,12 @@
 extends Node
 
-var room: Room;
+var room: Room
 
-@onready var map: TileMapLayer = $Map;
+@onready var map: TileMapLayer = $Map
 
 func _ready() -> void:
-	self.room = Room.init_generate(Config.N, Config.M, 2, Vector2i(1, 1));
-	self.room.render(map);
+	self.room = Room.init_generate(Config.N, Config.M, 2, Vector2i(1, 1))
+	self.room.build_view(map)
 
 
 func _process(delta: float) -> void:
