@@ -3,9 +3,10 @@ class_name GameEvent
 
 enum Type {
 	NONE,
-	TOGGLE_GRID,
-	CELL_CLICK,
-	CELL_DRAG,
+	TOGGLED_GRID,
+	CELL_CLICKED,
+	CELL_DRAG_COMPLETED,
+	CELL_DRAGGING,
 }
 
 var type: Type
@@ -21,17 +22,22 @@ func _init(p_type: Type) -> void:
 static func create_none() -> GameEvent:
 	return GameEvent.new(Type.NONE)
 
-static func create_toggle_grid() -> GameEvent:
-	return GameEvent.new(Type.TOGGLE_GRID)
+static func create_toggled_grid() -> GameEvent:
+	return GameEvent.new(Type.TOGGLED_GRID)
 
-static func create_cell_click(coords: Vector2i) -> GameEvent:
-	var e := GameEvent.new(Type.CELL_CLICK)
+static func create_cell_clicked(coords: Vector2i) -> GameEvent:
+	var e := GameEvent.new(Type.CELL_CLICKED)
 	e.coords1 = coords
 	return e
 
-static func create_cell_drag(coords1: Vector2i, coords2: Vector2i) -> GameEvent:
-	var e := GameEvent.new(Type.CELL_DRAG)
+static func create_cell_drag_completed(coords1: Vector2i, coords2: Vector2i) -> GameEvent:
+	var e := GameEvent.new(Type.CELL_DRAG_COMPLETED)
 	e.coords1 = coords1
 	e.coords2 = coords2
 	return e
 
+static func create_cell_dragging(coords1: Vector2i, coords2: Vector2i) -> GameEvent:
+	var e := GameEvent.new(Type.CELL_DRAGGING)
+	e.coords1 = coords1
+	e.coords2 = coords2
+	return e

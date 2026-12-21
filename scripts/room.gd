@@ -42,11 +42,32 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 func render_moved_entities(map_node: TileMapLayer) -> void:
 	for e in entities:
 		e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
+
+# returns success, else modifies nothing
+func maybe_player_move(ge: GameEvent) -> Result:
+	assert(ge.type == GameEvent.Type.CELL_DRAG_COMPLETED)
+	if not _is_inside(ge.coords1) or not _is_inside(ge.coords2):
+		return Result.fail("outside")
+
+	var cell1 := self.cells[_to_flat(ge.coords1)]
+	if not cell1.occupying_entity_id == Config.P0_ENTITY_ID:
+		return Result.fail("not player")
+
+	var cell2 := self.cells[_to_flat(ge.coords2)]
+	if not self.cell_types[cell1.type].walkable or not self.cell_types[cell2.type].walkable:
+		return Result.fail("not walkable")
+
+	# mutate state
 	
+	return Result.success()
+
 
 # ========================================================================
 # HELPERS
 # ========================================================================
+func _is_inside(coord: Vector2i) -> bool:
+	return coord > Vector2i.ZERO and coord < Vector2i(self.m, self.n)
+
 func _to_flat(p: Vector2i) -> int:
 	# c, r
 	return p.x + p.y * self.m
