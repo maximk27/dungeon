@@ -21,12 +21,17 @@ func _process(delta: float) -> void:
 	pass
 
 func _unhandled_input(event: InputEvent) -> void:
-	var game_event: GameEvent = self.input_controller.parse_event(event, map_node)
-	match game_event.type:
+	var ge: GameEvent = self.input_controller.parse_event(event, map_node)
+	match ge.type:
 			GameEvent.Type.TOGGLE_GRID:
+				print("grid")
 				grid_overlay_node.toggle_visible()
+			GameEvent.Type.CELL_CLICK:
+				print("cell click at ", ge.coords1)
+			GameEvent.Type.CELL_DRAG:
+				print("drag from ", ge.coords1, " to ", ge.coords2)
 			_:
-				print("none")
+				pass
 
 	
 	
