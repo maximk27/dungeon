@@ -58,12 +58,11 @@ func _to_grid(idx: int) -> Vector2i:
 # requires types to be init already
 # returns whether success
 func _maybe_create_entity(entity_id: int, coords: Vector2i, entity_type: EntityType.Type) -> bool:
-	var flat := _to_flat(coords)
-	var cell := self.cells[flat]
-	if cell.occupying_entity_id != -1:
+	var cell: Cell = self.cells[_to_flat(coords)]
+	if cell.occupying_entity_id != Config.NO_ENTITY_ID:
 		return false
 
-	self.cells[flat].occupying_entity_id = entity_id
+	cell.occupying_entity_id = entity_id
 	self.entities[entity_id] = Entity.new(entity_id, coords, entity_type, entity_types[entity_type].texture)
 
 	return true
