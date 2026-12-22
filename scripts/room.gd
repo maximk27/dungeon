@@ -30,6 +30,14 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 			var cell_coord = Vector2i(c, r)
 			var idx := _to_flat(cell_coord)
 			var cell_type := self.cells[idx].type
+
+			if cell_type == CellType.Type.FLOOR0:
+				# subtypes over floor0
+				cell_type = (
+					CellType.Type.FLOOR0 if (r + c) % 2 == 0
+					else CellType.Type.FLOOR1
+				)
+
 			var atlas_coord = cell_types[int(cell_type)].atlas_coords
 			map_node.set_cell(cell_coord, SOURCE_ID, atlas_coord)
 
@@ -119,7 +127,7 @@ func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) 
 
 	self.cells.resize(p_m * p_n)
 	for i in cells.size():
-		self.cells[i] = Cell.new(CellType.Type.FLOOR)
+		self.cells[i] = Cell.new(CellType.Type.FLOOR0)
 	self.cells[_to_flat(Vector2i(2, 2))].type = CellType.Type.WALL
 
 	self.entities.resize(num_entities)
