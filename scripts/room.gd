@@ -43,22 +43,37 @@ func render_moved_entities(map_node: TileMapLayer) -> void:
 	for e in entities:
 		e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
 
+# sprite follows mouse cursor
+# fails if not player
+func maybe_render_player_drag(ge: GameEvent, map_node: TileMapLayer) -> Result:
+	assert(ge.type == GameEvent.Type.PRIMARY_DRAGGING)
+	if not _is_player_at(ge.coords1):
+		return Result.fail("not player")
+
+	self.entities[Config.P0_ENTITY_ID].sprite.global_position = map_node.to_global(ge.position2)
+	return Result.success()
+
 # returns success, else modifies nothing
 func maybe_player_move(ge: GameEvent) -> Result:
-	assert(ge.type == GameEvent.Type.CELL_DRAG_COMPLETED)
+	assert(ge.type == GameEvent.Type.PRIMARY_DRAG_COMPLETED)
 	if not _is_inside(ge.coords1) or not _is_inside(ge.coords2):
 		return Result.fail("outside")
 
 	var cell1 := self.cells[_to_flat(ge.coords1)]
-	if not cell1.occupying_entity_id == Config.P0_ENTITY_ID:
+	if not _is_player_at(ge.coords1):
 		return Result.fail("not player")
 
 	var cell2 := self.cells[_to_flat(ge.coords2)]
 	if not self.cell_types[cell1.type].walkable or not self.cell_types[cell2.type].walkable:
 		return Result.fail("not walkable")
+	if cell2.occupying_entity_id != Config.NO_ENTITY_ID:
+		return Result.fail("occupied by entity %d" % cell2.occupying_entity_id)
 
 	# mutate state
-	
+	cell1.occupying_entity_id = Config.NO_ENTITY_ID
+	cell2.occupying_entity_id = Config.P0_ENTITY_ID
+	self.entities[Config.P0_ENTITY_ID].cell = ge.coords2
+
 	return Result.success()
 
 
@@ -66,7 +81,10 @@ func maybe_player_move(ge: GameEvent) -> Result:
 # HELPERS
 # ========================================================================
 func _is_inside(coord: Vector2i) -> bool:
-	return coord > Vector2i.ZERO and coord < Vector2i(self.m, self.n)
+	return Rect2i(0, 0, self.m, self.n).has_point(coord)
+
+func _is_player_at(coord: Vector2i) -> bool:
+	return _is_inside(coord) and self.cells[_to_flat(coord)].occupying_entity_id == Config.P0_ENTITY_ID
 
 func _to_flat(p: Vector2i) -> int:
 	# c, r

@@ -20,17 +20,33 @@ func parse_event(event: InputEvent, map_node: TileMapLayer) -> GameEvent:
 		var me: = click_drag_tracker.parse_event(event, map_node)
 		match me.type:
 				ClickDragEvent.Type.DRAG_COMPLETED:
-					return GameEvent.create_cell_drag_completed(
-						map_node.local_to_map(me.position1),
-						map_node.local_to_map(me.position2)
-					)
+					match me.action:
+						ACTION_MOUSE_PRIMARY:
+							return GameEvent.create_primary_drag_completed(
+								map_node.local_to_map(me.position1),
+								map_node.local_to_map(me.position2)
+							)
+						ACTION_MOUSE_SECONDARY:
+							return GameEvent.create_secondary_drag_complete(
+								map_node.local_to_map(me.position1),
+								map_node.local_to_map(me.position2)
+							)
+
 				ClickDragEvent.Type.DRAGGING:
-					return GameEvent.create_cell_dragging(
-						map_node.local_to_map(me.position1),
-						map_node.local_to_map(me.position2)
-					)
+					match me.action:
+						ACTION_MOUSE_PRIMARY:
+							return GameEvent.create_primary_dragging(
+								map_node.local_to_map(me.position1),
+								me.position2
+							)
 				ClickDragEvent.Type.CLICKED:
-					return GameEvent.create_cell_clicked(
-						map_node.local_to_map(me.position1)
-					)
+					match me.action:
+						ACTION_MOUSE_PRIMARY:
+							return GameEvent.create_primary_clicked(
+								map_node.local_to_map(me.position1)
+							)
+						ACTION_MOUSE_SECONDARY:
+							return GameEvent.create_secondary_clicked(
+								map_node.local_to_map(me.position1)
+							)
 	return GameEvent.create_none()

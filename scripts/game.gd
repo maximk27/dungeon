@@ -24,16 +24,23 @@ func _unhandled_input(event: InputEvent) -> void:
 	var ge: GameEvent = self.input_controller.parse_event(event, map_node)
 	match ge.type:
 			GameEvent.Type.TOGGLED_GRID:
-				print("grid toggled")
 				grid_overlay_node.toggle_visible()
-			GameEvent.Type.CELL_CLICKED:
-				print("cell click at ", ge.coords1)
-			GameEvent.Type.CELL_DRAG_COMPLETED:
-				print("drag completed from ", ge.coords1, " to ", ge.coords2)
-			GameEvent.Type.CELL_DRAGGING:
-				print("dragging from ", ge.coords1, " to ", ge.coords2)
-			_:
-				pass
+			GameEvent.Type.PRIMARY_CLICKED:
+				print("primary click")
+				# restore sprite position
+				self.room.render_moved_entities(map_node)
+			GameEvent.Type.SECONDARY_CLICKED:
+				print("secondary click")
+			GameEvent.Type.PRIMARY_DRAG_COMPLETED:
+				var res := self.room.maybe_player_move(ge)
+				if not res.ok:
+					print("move rejected: ", res.reason)
+				# update sprite position
+				self.room.render_moved_entities(map_node)
+			GameEvent.Type.PRIMARY_DRAGGING:
+				self.room.maybe_render_player_drag(ge, map_node)
+			GameEvent.Type.SECONDARY_DRAG_COMPLETED:
+				print("secondary drag complete")
 
 	
 	
