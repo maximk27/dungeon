@@ -28,17 +28,16 @@ func _unhandled_input(event: InputEvent) -> void:
 			GameEvent.Type.PRIMARY_CLICKED:
 				print("primary click")
 				# restore sprite position
-				self.room.render_moved_entities(map_node)
+				self.room.sync_entity_sprite_to_cell(Config.P0_ENTITY_ID, map_node)
 			GameEvent.Type.SECONDARY_CLICKED:
 				print("secondary click")
 			GameEvent.Type.PRIMARY_DRAG_COMPLETED:
 				var res := self.room.maybe_player_move(ge)
 				if not res.ok:
 					print("move rejected: ", res.reason)
-				# update sprite position
-				self.room.render_moved_entities(map_node)
+				self.room.sync_entity_sprite_to_cell(Config.P0_ENTITY_ID, map_node)
 			GameEvent.Type.PRIMARY_DRAGGING:
-				self.room.maybe_render_player_drag(ge, map_node)
+				self.room.maybe_show_player_drag(ge, map_node)
 			GameEvent.Type.SECONDARY_DRAG_COMPLETED:
 				print("secondary drag complete")
 

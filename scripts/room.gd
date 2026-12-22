@@ -36,16 +36,19 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 		assert(e != null)
 		entity_node.add_child(e.sprite)
 
-	render_moved_entities(map_node);
+	all_sync_entity_prite_to_cell(map_node)
 
-# on each movement
-func render_moved_entities(map_node: TileMapLayer) -> void:
+func sync_entity_sprite_to_cell(entity_id: int, map_node: TileMapLayer) -> void:
+	var e := self.entities[entity_id]
+	e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
+
+func all_sync_entity_prite_to_cell(map_node: TileMapLayer) -> void:
 	for e in entities:
-		e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
+		sync_entity_sprite_to_cell(e.id, map_node)
 
 # sprite follows mouse cursor
 # fails if not player
-func maybe_render_player_drag(ge: GameEvent, map_node: TileMapLayer) -> Result:
+func maybe_show_player_drag(ge: GameEvent, map_node: TileMapLayer) -> Result:
 	assert(ge.type == GameEvent.Type.PRIMARY_DRAGGING)
 	if not _is_player_at(ge.coords1):
 		return Result.fail("not player")
