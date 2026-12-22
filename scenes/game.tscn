@@ -20,6 +20,7 @@ script = ExtResource("1_lbhrr")
 tile_set = SubResource("TileSet_227u3")
 
 [node name="Entities" type="Node2D" parent="." unique_id=1238768942]
+y_sort_enabled = true
 
 [node name="GridOverlay" type="Node2D" parent="." unique_id=1454814152]
 visible = false

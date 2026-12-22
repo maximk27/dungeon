@@ -1,7 +1,8 @@
 class_name Room
 
 # consts
-const SOURCE_ID = 0
+const PIECE_OFFSET := Vector2(0, -3)
+const SOURCE_ID := 0
 
 # set consts
 var n: int # rows
@@ -40,7 +41,10 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 
 func sync_entity_sprite_to_cell(entity_id: int, map_node: TileMapLayer) -> void:
 	var e := self.entities[entity_id]
-	e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
+	e.sprite.global_position = (
+		map_node.to_global(map_node.map_to_local(e.cell))  +
+		PIECE_OFFSET
+	)
 
 func all_sync_entity_prite_to_cell(map_node: TileMapLayer) -> void:
 	for e in entities:
