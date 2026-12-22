@@ -1,7 +1,8 @@
 class_name Room
 
 # consts
-const SOURCE_ID = 0
+const PIECE_OFFSET := Vector2(0, -3)
+const SOURCE_ID := 0
 
 # set consts
 var n: int # rows
@@ -29,6 +30,14 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 			var cell_coord = Vector2i(c, r)
 			var idx := _to_flat(cell_coord)
 			var cell_type := self.cells[idx].type
+
+			if cell_type == CellType.Type.FLOOR0:
+				# subtypes over floor0
+				cell_type = (
+					CellType.Type.FLOOR0 if (r + c) % 2 == 0
+					else CellType.Type.FLOOR1
+				)
+
 			var atlas_coord = cell_types[int(cell_type)].atlas_coords
 			map_node.set_cell(cell_coord, SOURCE_ID, atlas_coord)
 
@@ -40,7 +49,10 @@ func build_view(map_node: TileMapLayer, entity_node: Node2D) -> void:
 
 func sync_entity_sprite_to_cell(entity_id: int, map_node: TileMapLayer) -> void:
 	var e := self.entities[entity_id]
-	e.sprite.global_position = map_node.to_global(map_node.map_to_local(e.cell))
+	e.sprite.global_position = (
+		map_node.to_global(map_node.map_to_local(e.cell))  +
+		PIECE_OFFSET
+	)
 
 func all_sync_entity_prite_to_cell(map_node: TileMapLayer) -> void:
 	for e in entities:
@@ -115,14 +127,14 @@ func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) 
 
 	self.cells.resize(p_m * p_n)
 	for i in cells.size():
-		self.cells[i] = Cell.new(CellType.Type.FLOOR)
+		self.cells[i] = Cell.new(CellType.Type.FLOOR0)
 	self.cells[_to_flat(Vector2i(2, 2))].type = CellType.Type.WALL
 
 	self.entities.resize(num_entities)
 
 	var res := (
-		_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER) and
-		_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY)
+		_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.KING) and
+		_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.KNIGHT)
 	)
 	assert(res)
 
