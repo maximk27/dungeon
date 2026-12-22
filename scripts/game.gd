@@ -24,7 +24,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	var ge: GameEvent = self.input_controller.parse_event(event, map_node)
 	match ge.type:
 			GameEvent.Type.TOGGLED_GRID:
-				print("grid")
+				print("grid toggled")
 				grid_overlay_node.toggle_visible()
 			GameEvent.Type.CELL_CLICKED:
 				print("cell click at ", ge.coords1)
