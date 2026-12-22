@@ -119,8 +119,12 @@ func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) 
 	self.cells[_to_flat(Vector2i(2, 2))].type = CellType.Type.WALL
 
 	self.entities.resize(num_entities)
-	assert(_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER))
-	assert(_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY))
+
+	var res := (
+		_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER) and
+		_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY)
+	)
+	assert(res)
 
 func _init_type_arrays() -> void:
 	self.cell_types.assign(
