@@ -121,8 +121,8 @@ func _init_generate(p_n: int, p_m: int, num_entities: int, start_pos: Vector2i) 
 	self.entities.resize(num_entities)
 
 	var res := (
-		_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.PLAYER) and
-		_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.RED_ENEMY)
+		_maybe_create_entity(Config.P0_ENTITY_ID, start_pos, EntityType.Type.KING) and
+		_maybe_create_entity(1, Vector2i(3, 3), EntityType.Type.KNIGHT)
 	)
 	assert(res)
 

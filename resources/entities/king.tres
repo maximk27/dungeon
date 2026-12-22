@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EntityType" format=3 uid="uid://kpxlue1h73qs"]
+
+[ext_resource type="Script" uid="uid://dqsay63los8ag" path="res://scripts/entity_type.gd" id="1_62yqf"]
+[ext_resource type="Texture2D" uid="uid://bbglrc1no75tv" path="res://assets/chess_pieces.png" id="2_25vd7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mmsi3"]
+atlas = ExtResource("2_25vd7")
+region = Rect2(112, 0, 28, 28)
+
+[resource]
+script = ExtResource("1_62yqf")
+texture = SubResource("AtlasTexture_mmsi3")
+metadata/_custom_type_script = "uid://dqsay63los8ag"

@@ -1,7 +1,7 @@
 class_name EntityType
 extends TypedResource
 
-enum Type { PLAYER, RED_ENEMY }
+enum Type { KING, QUEEN, ROOK, BISHOP, KNIGHT }
 
 @export var type: Type
 @export var texture: Texture2D
